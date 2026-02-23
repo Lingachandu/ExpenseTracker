@@ -1,0 +1,23 @@
+{
+  "name": "Flux Expense Tracker",
+  "short_name": "Flux",
+  "description": "A high-performance dashboard for your personal economy.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "icons": [
+    {
+      "src": "https://cdn.pixabay.com/photo/2017/09/07/08/54/money-2724241_1280.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://cdn.pixabay.com/photo/2017/09/07/08/54/money-2724241_1280.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

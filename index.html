@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flux | High-Performance Expense Tracker</title>
+  
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Flux | High-Performance Expense Tracker">
+  <meta name="description" content="A production-grade, offline-first personal finance dashboard. Minimal spending. Maximum clarity.">
+  <meta name="theme-color" content="#121212">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://flux-tracker.pages.dev/">
+  <meta property="og:title" content="Flux | High-Performance Expense Tracker">
+  <meta property="og:description" content="A production-grade, offline-first personal finance dashboard. Minimal spending. Maximum clarity.">
+  <meta property="og:image" content="https://cdn.pixabay.com/photo/2017/09/07/08/54/money-2724241_1280.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://flux-tracker.pages.dev/">
+  <meta property="twitter:title" content="Flux | High-Performance Expense Tracker">
+  <meta property="twitter:description" content="A production-grade, offline-first personal finance dashboard. Minimal spending. Maximum clarity.">
+  <meta property="twitter:image" content="https://cdn.pixabay.com/photo/2017/09/07/08/54/money-2724241_1280.png">
+
+  <!-- PWA & Mobile Icons -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="https://cdn.pixabay.com/photo/2017/09/07/08/54/money-2724241_1280.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('SW registered'))
+          .catch(err => console.log('SW error', err));
+      });
+    }
+  </script>
+</head>
+<body>
+  <!-- Auth Screen -->
+  <div id="auth-screen" class="auth-container">
+    <div class="auth-card">
+      <h1 id="auth-app-name">Flux</h1>
+      <p class="auth-tagline">Minimal Spending. Maximum Clarity.</p>
+      
+      <div id="login-form" class="auth-form">
+        <h2>Login</h2>
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" placeholder="Enter username" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Enter password" required>
+        </div>
+        <button id="login-btn" class="btn primary full">Login</button>
+        <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+      </div>
+
+      <div id="signup-form" class="auth-form hidden">
+        <h2>Sign Up</h2>
+        <div class="form-group">
+          <label for="signup-username">Username</label>
+          <input type="text" id="signup-username" placeholder="Choose a username" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" placeholder="Create a password" required>
+        </div>
+        <button id="signup-btn" class="btn primary full">Sign Up</button>
+        <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-container" class="hidden">
+    <div id="app" class="container">
+      <header>
+        <h1 id="dynamic-app-name">Flux</h1>
+        <button id="settings-btn" class="icon-btn" aria-label="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </header>
+
+      <main>
+        <!-- Dashboard Section -->
+        <section id="dashboard">
+          <div class="dashboard-grid">
+            <div class="card summary-card">
+              <h2 class="card-title">Balance</h2>
+              <p id="total-balance" class="amount positive">₹0.00</p>
+            </div>
+
+            <div class="summary-grid">
+              <div class="card summary-box income">
+                <span>Income</span>
+                <p id="total-income" class="income-text">₹0.00</p>
+              </div>
+              <div class="card summary-box expense">
+                <span>Expenses</span>
+                <p id="total-expenses" class="expense-text">₹0.00</p>
+              </div>
+            </div>
+
+            <div class="card budget-card">
+              <div class="budget-header">
+                <h2 class="card-title">Budget</h2>
+                <span id="budget-percent">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div id="budget-progress" class="progress-fill" style="width: 0%"></div>
+              </div>
+              <p id="budget-status">₹0 remaining of ₹0</p>
+            </div>
+
+            <div class="card chart-card">
+              <h2 class="card-title">Spending History</h2>
+              <canvas id="spend-chart" height="200"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Transactions Section -->
+        <section id="transactions-section">
+          <div class="section-header">
+            <h2>Transactions</h2>
+            <div class="filter-controls">
+              <input type="text" id="search-input" placeholder="Search...">
+              <button id="filter-toggle" class="btn text">Filters</button>
+            </div>
+          </div>
+
+          <div id="filters-panel" class="hidden card">
+            <div class="filter-grid">
+              <div class="form-group">
+                <label for="filter-category">Category</label>
+                <select id="filter-category">
+                  <option value="all">All Categories</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="filter-type">Type</label>
+                <select id="filter-type">
+                  <option value="all">All Types</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="filter-sort">Sort By</label>
+                <select id="filter-sort">
+                  <option value="date-desc">Newest First</option>
+                  <option value="date-asc">Oldest First</option>
+                  <option value="amount-desc">Highest Amount</option>
+                  <option value="amount-asc">Lowest Amount</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="transactions-list" class="transactions-container">
+            <div class="empty-state">
+              <p>No transactions found.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Floating Action Button -->
+      <button id="add-transaction-btn" class="fab" aria-label="Add Transaction">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </button>
+
+      <!-- Modals -->
+      <div id="transaction-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content card">
+          <h2 id="modal-title">New Transaction</h2>
+          <form id="transaction-form">
+            <input type="hidden" id="transaction-id">
+            <div class="form-group">
+              <label>Type</label>
+              <div class="toggle-group">
+                <label class="toggle-btn">
+                  <input type="radio" name="type" value="expense" checked>
+                  <span>Expense</span>
+                </label>
+                <label class="toggle-btn">
+                  <input type="radio" name="type" value="income">
+                  <span>Income</span>
+                </label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="trans-amount">Amount</label>
+                <input type="number" id="trans-amount" step="0.01" required placeholder="0.00">
+              </div>
+              <div class="form-group flex-1">
+                <label for="trans-category">Category</label>
+                <select id="trans-category" required></select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="trans-date">Date</label>
+              <input type="date" id="trans-date" required>
+            </div>
+            <div class="form-group">
+              <label for="trans-note">Note</label>
+              <input type="text" id="trans-note" placeholder="Add a note...">
+            </div>
+            <div class="form-group">
+              <label for="trans-method">Payment Method</label>
+              <input type="text" id="trans-method" placeholder="Cash, Card, etc.">
+            </div>
+            <div class="modal-actions">
+              <button type="button" id="cancel-transaction" class="btn text">Cancel</button>
+              <button type="submit" class="btn primary">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="settings-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-content card">
+          <h2>Settings</h2>
+          <div class="form-group">
+            <label for="settings-app-name">App Name</label>
+            <input type="text" id="settings-app-name" placeholder="Personalize your app name">
+          </div>
+          <div class="form-group">
+            <label for="settings-currency">Currency Symbol</label>
+            <input type="text" id="settings-currency">
+          </div>
+          <div class="form-group">
+            <label for="settings-budget">Monthly Budget</label>
+            <input type="number" id="settings-budget" placeholder="0.00">
+          </div>
+          <div class="modal-actions-settings">
+            <button id="import-json-btn" class="btn text full">Import Data</button>
+            <button id="export-csv" class="btn text full">Export CSV</button>
+            <button id="logout-btn" class="btn text full warning-text">Logout</button>
+            <button id="reset-data" class="btn danger full">Reset All</button>
+          </div>
+          <div class="modal-actions">
+            <button id="close-settings" class="btn primary full">Done</button>
+          </div>
+          <input type="file" id="import-json-file" class="hidden" accept=".json">
+        </div>
+      </div>
+
+      <div id="toast-container" class="toast-container"></div>
+    </div>
+  </div>
+
+  <script src="utils.js"></script>
+  <script src="storage.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
